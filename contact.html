@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact • KKWIEER SPORTS</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">🏆 KKWIEER SPORTS</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.php">Home</a>
+        <a href="about.html">About</a>
+        <a href="events_public.php">Events</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section reveal" data-animate>
+      <h2>Get In Touch</h2>
+      <p class="muted mt-12">Have questions or suggestions? We'd love to hear from you! Reach out using the form below or through our contact information.</p>
+      
+      <div class="grid mt-32">
+        <div class="card">
+          <h3>📧 Contact Information</h3>
+          <div class="mt-16">
+            <p class="mt-12 mb-16"><strong>Email:</strong></p>
+            <p class="muted mb-16"><a href="mailto:sports@kkwieer.edu">sports@kkwieer.edu</a></p>
+          </div>
+          <div class="mt-16">
+            <p class="mt-12 mb-16"><strong>Phone:</strong></p>
+            <p class="muted mb-16">+1 (555) 123-4567</p>
+          </div>
+          <div class="mt-16">
+            <p class="mt-12 mb-16"><strong>Office Hours:</strong></p>
+            <p class="muted">Monday - Friday: 9:00 AM - 5:00 PM</p>
+            <p class="muted">Saturday: 10:00 AM - 2:00 PM</p>
+          </div>
+          <div class="mt-16">
+            <p class="mt-12 mb-16"><strong>Location:</strong></p>
+            <p class="muted">KKWIEER College Campus</p>
+            <p class="muted">Sports Department Office</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✉️ Send Us a Message</h3>
+          <form id="contactForm" onsubmit="return sendMail(event)" class="mt-16">
+            <div class="form-row">
+              <label for="name">Full Name *</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-row">
+              <label for="email">Email Address *</label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-row">
+              <label for="subject">Subject *</label>
+              <input id="subject" name="subject" type="text" placeholder="Event inquiry" required>
+            </div>
+            <div class="form-row">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">
+                <span>📤</span> Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" data-animate>
+      <div class="grid">
+        <div class="card">
+          <h3>🤝 Student Inquiries</h3>
+          <p class="mt-12">Have questions about sports registration or activities? Contact us for any assistance.</p>
+        </div>
+        <div class="card">
+          <h3>📢 Coaching Staff</h3>
+          <p class="mt-12">Connect with our experienced coaches and trainers for guidance and training schedules.</p>
+        </div>
+        <div class="card">
+          <h3>💬 Feedback</h3>
+          <p class="mt-12">Your feedback helps us improve! Share your experience and suggestions to make sports activities better.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 KKWIEER SPORTS • Empowering students through sports excellence</p>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    revealElements.forEach(el => observer.observe(el));
+
+    function sendMail(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      const mailSubject = encodeURIComponent(subject + ' - from ' + name);
+      const mailBody = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Subject: ' + subject + '\n\n' +
+        'Message:\n' + message
+      );
+      
+      window.location.href = `mailto:sports@kkwieer.edu?subject=${mailSubject}&body=${mailBody}`;
+      return false;
+    }
+  </script>
+</body>
+</html>

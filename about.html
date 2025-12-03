@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About • KKWIEER SPORTS</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">🏆 KKWIEER SPORTS</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.php">Home</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="events_public.php">Events</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section reveal" data-animate>
+      <h2>About KKWIEER SPORTS</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🎯 Our Mission</h3>
+          <p class="mt-12">We're dedicated to helping new students discover and participate in college sports activities. KKWIEER SPORTS provides an easy platform for students to register, join sports teams, and stay updated on all athletic events.</p>
+        </div>
+        <div class="card">
+          <h3>💡 Our Vision</h3>
+          <p class="mt-12">To create a vibrant college sports culture where every student can participate, compete, and excel. We believe in the power of sports to build character, friendships, and lifelong memories.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" data-animate>
+      <h2>What We Offer</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="assets/images/football.jpg" alt="Sports events" />
+          <h3 class="mt-12">🏆 Multiple Sports</h3>
+          <p class="mt-12">Football, Basketball, Cricket, Tennis, Swimming, and Volleyball - choose your favorite sports and register easily.</p>
+        </article>
+        
+        <article class="card">
+          <img src="assets/images/tennis.png" alt="Community events" />
+          <h3 class="mt-12">🤝 Team Spirit</h3>
+          <p class="mt-12">Build lasting friendships, develop teamwork skills, and represent your college in inter-college competitions.</p>
+        </article>
+        
+        <article class="card">
+          <img src="assets/images/swimming.png" alt="Family activities" />
+          <h3 class="mt-12">📅 Regular Events</h3>
+          <p class="mt-12">Tournaments, practice sessions, and championship events throughout the academic year.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" data-animate>
+      <div class="card text-center">
+        <h2 class="mb-16">Join KKWIEER SPORTS Today!</h2>
+        <p class="mt-12">Ready to be part of college sports? Register now and start your athletic journey with us!</p>
+        <div class="mt-32">
+          <a class="btn" href="register.php">
+            <span>📝</span> Register Now
+          </a>
+          <a class="btn outline ml-12" href="events_public.php">
+            <span>🗓️</span> View Events
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 KKWIEER SPORTS • Empowering students through sports excellence</p>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
